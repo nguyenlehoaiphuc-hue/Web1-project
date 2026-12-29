@@ -12,7 +12,8 @@ function renderView(templateId, viewId, data) {
 
 function handleLogoutButton() {
     document.querySelectorAll('.logout-btn').forEach((btn) => {
-        btn.onclick = async () => {
+        btn.onclick = async (e) => {
+            e.preventDefault();
             try {
                 await supabaseLogout();
             } catch (error) {
@@ -25,13 +26,19 @@ function handleLogoutButton() {
 async function handleUpdateProfile(e) {
     e.preventDefault();
 
-    const name = document.querySelector('#crud-modal #name').value;
-    const id = document.querySelector('#crud-modal #id').value;
-    const message = document.querySelector('#crud-modal #message');
+    const name = document.querySelector('#profile-name').value.trim();
+    const id = document.querySelector('#profile-id').value;
+    const message = document.querySelector('#profile-message');
+    if (!name) {
+        message.innerText = "Name can not be empty!";
+        return;
+    }
+
     try {
         await updateUserProfile(id, name);
         message.innerText = "";
         document.querySelector('#crud-modal #close-btn').click();
+        showToast("success", "Your profile has been updated successfully!");
     } catch (error) {
         console.error("Update User Error:", error);
         message.innerText = error.message;

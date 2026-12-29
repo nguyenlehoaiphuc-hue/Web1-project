@@ -1,3 +1,11 @@
+// Đặt từ khóa trong dấu ngoặc kép để các ký tự như , ( ) không làm hỏng cú pháp .or()
+function buildKeywordFilter(keyword) {
+    const pattern = `"%${keyword.replace(/[\\"]/g, "\\$&")}%"`;
+    return ["title", "summary", "description"]
+        .map((column) => `${column}.ilike.${pattern}`)
+        .join(",");
+}
+
 async function fetchDataByTypes(types = ["products"]) {
     const { data, error } = await client
         .from("information")
@@ -6,7 +14,8 @@ async function fetchDataByTypes(types = ["products"]) {
             *,
             categories!information_category_id_fkey!inner(type)`
         )
-        .in("categories.type", types);
+        .in("categories.type", types)
+        .order("id");
 
     if (error) {
         console.error(error);
@@ -61,7 +70,8 @@ async function fetchCategoriesByType(type = 'gallery') {
     const { data, error } = await client
         .from('categories')
         .select()
-        .eq("type", type);
+        .eq("type", type)
+        .order("order");
 
     if (error) {
         console.error(error);
@@ -114,7 +124,7 @@ async function fetchBlogsByCategoryId(
     const textSearch = (keyword || "").trim();
     if (textSearch) {
         query = query.or(
-            `title.ilike.%${textSearch}%,summary.ilike.%${textSearch}%,description.ilike.%${textSearch}%`,
+            buildKeywordFilter(textSearch),
         );
     }
     const { data, error, count } = await query.range(from, to);
@@ -187,6 +197,14 @@ async function fetchBlogById(id) {
     return data;
 }
 
+async function addComment(blogId, authorId, message) {
+    const { error } = await client
+        .from("comments")
+        .insert({ blog_id: blogId, author_id: authorId, message });
+
+    if (error) throw error;
+}
+
 async function sendMessage(name, email, subject, message) {
     const { error } = await client
         .from('contacts')
@@ -213,7 +231,7 @@ async function fetchDataByKeyword(keyword) {
 
     if (textSearch) {
         query = query.or(
-            `title.ilike.%${textSearch}%,summary.ilike.%${textSearch}%,description.ilike.%${textSearch}%`
+            buildKeywordFilter(textSearch)
         )
     }
 
@@ -228,21 +246,34 @@ async function fetchDataByKeyword(keyword) {
 }
 
 async function supabaseSignup(email, password, name) {
-    let { data, error } = await client.auth.signUp({ email, password });
-    if (error) throw error;
-
-    ({ error } = await client.from("users").insert({
-        id: data.user.id,
-        name,
+    // name được lưu vào metadata để trigger trong data/setup.sql tự tạo dòng ở bảng users
+    const { data, error } = await client.auth.signUp({
         email,
-    }));
-
+        password,
+        options: { data: { name } },
+    });
     if (error) throw error;
+
+    // Chỉ ghi được vào bảng users khi đã có phiên đăng nhập (RLS)
+    if (data.session) {
+        const { error: profileError } = await client
+            .from("users")
+            .upsert({ id: data.user.id, name, email });
+        if (profileError) throw profileError;
+    }
+
     return data;
 }
 
+async function getCurrentSession() {
+    const { data, error } = await client.auth.getSession();
+    if (error) throw error;
+    return data.session;
+}
+
 client.auth.onAuthStateChange((event, session) => {
-    initAuthUI(session);
+    // Không gọi API Supabase trực tiếp trong callback này vì có thể bị treo (deadlock)
+    setTimeout(() => initAuthUI(session), 0);
 });
 
 async function initAuthUI(session) {
@@ -256,11 +287,11 @@ async function initAuthUI(session) {
     const { id, email } = session.user;
     const profile = await fetchUserProfile(id);
 
-    const emailEl = document.querySelector('#crud-modal #email');
-    const nameEl = document.querySelector('#crud-modal #name');
-    const idEl = document.querySelector('#crud-modal #id');
+    const emailEl = document.querySelector('#profile-email');
+    const nameEl = document.querySelector('#profile-name');
+    const idEl = document.querySelector('#profile-id');
     if (emailEl) emailEl.value = email;
-    if (nameEl) nameEl.value = profile?.name;
+    if (nameEl) nameEl.value = profile?.name ?? "";
     if (idEl) idEl.value = id;
 }
 

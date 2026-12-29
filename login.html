@@ -1,5 +1,5 @@
 <!doctype html>
-<html>
+<html lang="en">
 
 <head>
     <meta charset="UTF-8" />
@@ -159,16 +159,27 @@
     <script src="js/api/database.js"></script>
 
     <script>
+        // Chỉ quay lại trang trước nếu trang đó thuộc website này và không phải login/register
+        function getReturnUrl() {
+            const defaultUrl = "blogs.html";
+            if (!document.referrer) return defaultUrl;
+
+            const { origin, pathname } = new URL(document.referrer);
+            const isAuthPage = /\/(login|register)(\.html)?$/.test(pathname);
+            return origin === window.location.origin && !isAuthPage ? document.referrer : defaultUrl;
+        }
+
         async function login(e) {
             e.preventDefault();
 
-            const returnUrl = document.referrer ? document.referrer : "blogs.html";
+            const returnUrl = getReturnUrl();
 
             const email = document.querySelector('#email').value;
             const password = document.querySelector('#password').value;
 
             if (!email || !password) {
                 showToast('error', 'Login Error: Email and password can not be empty!');
+                return;
             }
 
             const loginBtn = document.querySelector('button[type=submit]');

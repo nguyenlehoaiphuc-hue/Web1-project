@@ -1,5 +1,5 @@
 <!doctype html>
-<html>
+<html lang="en">
 
 <head>
     <meta charset="UTF-8" />
@@ -144,13 +144,13 @@
                             <a href="register.html"
                                 class="block py-2 px-3 text-heading rounded hover:bg-neutral-tertiary md:hover:bg-transparent md:border-0 md:hover:text-cyan-600! md:p-0 isLogout">Register</a>
                             <a href="#" data-modal-target="crud-modal" data-modal-toggle="crud-modal"
-                                class="block py-2 px-3 text-heading rounded hover:bg-neutral-tertiary md:hover:bg-transparent md:border-0 md:hover:text-cyan-600! md:p-0 isLogin">Profile</a>
+                                class="block py-2 px-3 text-heading rounded hover:bg-neutral-tertiary md:hover:bg-transparent md:border-0 md:hover:text-cyan-600! md:p-0 isLogin hidden">Profile</a>
                         </li>
                         <li>
                             <a href="login.html"
                                 class="block py-2 px-3 text-heading rounded hover:bg-neutral-tertiary md:hover:bg-transparent md:border-0 md:hover:text-cyan-600! md:p-0 isLogout">Login</a>
                             <a href="#"
-                                class="block py-2 px-3 text-heading rounded hover:bg-neutral-tertiary md:hover:bg-transparent md:border-0 md:hover:text-cyan-600! md:p-0 isLogin logout-btn">Logout</a>
+                                class="block py-2 px-3 text-heading rounded hover:bg-neutral-tertiary md:hover:bg-transparent md:border-0 md:hover:text-cyan-600! md:p-0 isLogin logout-btn hidden">Logout</a>
                         </li>
                     </ul>
                 </div>
@@ -240,7 +240,7 @@
     <section class="w-full bg-pink-300 text-neutral-800 py-16 px-8">
         <div class="flex flex-col md:grid md:grid-cols-[7fr_3fr] gap-8 max-w-7xl mx-auto">
             <div>
-                <h1 class="text-7xl text-white font-heading">About us</h1>
+                <h1 class="text-5xl md:text-7xl text-white font-heading">About us</h1>
                 <img src="images/icon-about.png" alt="" class="float-start m-8">
                 <p>Exploring the Web1 Project: A Student's Journey in Modern Web Development</p>
                 <p class="py-4 pr-8 text-justify">Welcome to the Web1 project, a student's exploration into the world of
@@ -266,7 +266,7 @@
 
     <!-- News with 3 columns -->
     <section class="max-w-7xl mx-auto py-16 px-8">
-        <h1 class="font-heading text-7xl mb-8">News</h1>
+        <h1 class="font-heading text-5xl md:text-7xl mb-8">News</h1>
         <div class="flex flex-col md:grid md:grid-cols-3 gap-8" id="news">
             <img src="images/system/preloader.gif" alt="">
         </div>
@@ -301,13 +301,13 @@
                     <a href="register.html"
                         class="block py-2 px-3 text-white rounded md:hover:bg-transparent md:border-0 md:hover:text-pink-300! md:p-0 isLogout">Register</a>
                     <a href="#" data-modal-target="crud-modal" data-modal-toggle="crud-modal"
-                        class="block py-2 px-3 text-white rounded md:hover:bg-transparent md:border-0 md:hover:text-pink-300! md:p-0 isLogin">Profile</a>
+                        class="block py-2 px-3 text-white rounded md:hover:bg-transparent md:border-0 md:hover:text-pink-300! md:p-0 isLogin hidden">Profile</a>
                 </li>
                 <li>
                     <a href="login.html"
                         class="block py-2 px-3 text-white rounded md:hover:bg-transparent md:border-0 md:hover:text-pink-300! md:p-0 isLogout">Login</a>
                     <a href="#"
-                        class="block py-2 px-3 text-white rounded md:hover:bg-transparent md:border-0 md:hover:text-pink-300! md:p-0 isLogin logout-btn">Logout</a>
+                        class="block py-2 px-3 text-white rounded md:hover:bg-transparent md:border-0 md:hover:text-pink-300! md:p-0 isLogin logout-btn hidden">Logout</a>
                 </li>
             </ul>
         </nav>
@@ -393,18 +393,18 @@
                 <form action="#" onsubmit="handleUpdateProfile(event)">
                     <div class="grid gap-4 grid-cols-2 py-4 md:py-6">
                         <div class="col-span-2">
-                            <label for="email" class="block mb-2.5 text-sm font-medium text-heading">Email</label>
-                            <input type="email" name="email" id="email"
+                            <label for="profile-email" class="block mb-2.5 text-sm font-medium text-heading">Email</label>
+                            <input type="email" name="email" id="profile-email"
                                 class="bg-neutral-secondary-medium border border-default-medium text-heading text-sm rounded-base focus:ring-brand focus:border-brand block w-full px-3 py-2.5 shadow-xs placeholder:text-body"
                                 disabled>
                         </div>
                         <div class="col-span-2">
-                            <label for="name" class="block mb-2.5 text-sm font-medium text-heading">Name</label>
-                            <input type="text" name="name" id="name"
+                            <label for="profile-name" class="block mb-2.5 text-sm font-medium text-heading">Name</label>
+                            <input type="text" name="name" id="profile-name"
                                 class="bg-neutral-secondary-medium border border-default-medium text-heading text-sm rounded-base focus:ring-brand focus:border-brand block w-full px-3 py-2.5 shadow-xs placeholder:text-body"
                                 placeholder="Type your name" required="">
                         </div>
-                        <input type="hidden" name="id" id="id">
+                        <input type="hidden" name="id" id="profile-id">
                     </div>
                     <div class="flex items-center space-x-4 border-t border-default pt-4 md:pt-6">
                         <button type="submit"
@@ -414,7 +414,7 @@
                         <button data-modal-hide="crud-modal" type="button" id="close-btn"
                             class="text-body bg-neutral-secondary-medium box-border border border-default-medium hover:bg-neutral-tertiary-medium hover:text-heading focus:ring-4 focus:ring-neutral-tertiary shadow-xs font-medium leading-5 rounded-base text-sm px-4 py-2.5 focus:outline-none">Cancel</button>
                     </div>
-                    <div id="message"></div>
+                    <div id="profile-message" class="mt-4 text-sm text-red-500"></div>
                 </form>
             </div>
         </div>
@@ -489,9 +489,11 @@
 
                 await subscribe(email);
                 showToast("success", "Your email has been saved successfully!");
+                form.reset();
             } catch (error) {
                 console.error(error);
-                showToast("warning", error.message);
+                // 23505: trùng khóa chính, email đã đăng ký trước đó
+                showToast("warning", error.code === "23505" ? "This email has already been subscribed!" : error.message);
             }
         }
     </script>

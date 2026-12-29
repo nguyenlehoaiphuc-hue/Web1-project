@@ -1,5 +1,5 @@
 <!doctype html>
-<html>
+<html lang="en">
 
 <head>
     <meta charset="UTF-8" />
@@ -149,13 +149,13 @@
                             <a href="register.html"
                                 class="block py-2 px-3 text-heading rounded hover:bg-neutral-tertiary md:hover:bg-transparent md:border-0 md:hover:text-cyan-600! md:p-0 isLogout">Register</a>
                             <a href="#" data-modal-target="crud-modal" data-modal-toggle="crud-modal"
-                                class="block py-2 px-3 text-heading rounded hover:bg-neutral-tertiary md:hover:bg-transparent md:border-0 md:hover:text-cyan-600! md:p-0 isLogin">Profile</a>
+                                class="block py-2 px-3 text-heading rounded hover:bg-neutral-tertiary md:hover:bg-transparent md:border-0 md:hover:text-cyan-600! md:p-0 isLogin hidden">Profile</a>
                         </li>
                         <li>
                             <a href="login.html"
                                 class="block py-2 px-3 text-heading rounded hover:bg-neutral-tertiary md:hover:bg-transparent md:border-0 md:hover:text-cyan-600! md:p-0 isLogout">Login</a>
                             <a href="#"
-                                class="block py-2 px-3 text-heading rounded hover:bg-neutral-tertiary md:hover:bg-transparent md:border-0 md:hover:text-cyan-600! md:p-0 isLogin logout-btn">Logout</a>
+                                class="block py-2 px-3 text-heading rounded hover:bg-neutral-tertiary md:hover:bg-transparent md:border-0 md:hover:text-cyan-600! md:p-0 isLogin logout-btn hidden">Logout</a>
                         </li>
                     </ul>
                 </div>
@@ -168,7 +168,7 @@
 
     <!-- Contact Us -->
     <section class="max-w-7xl mx-auto p-8">
-        <h1 class="font-heading text-7xl">Contact Us</h1>
+        <h1 class="font-heading text-5xl md:text-7xl">Contact Us</h1>
         <div class="pt-3 h-86" id="map"></div>
     </section>
 
@@ -176,15 +176,15 @@
     <section class="max-w-7xl mx-auto p-8">
         <div class="flex flex-col md:grid md:grid-cols-3 gap-8">
             <div>
-                <h1 class="font-heading text-7xl mb-8">Address:</h1>
+                <h1 class="font-heading text-5xl md:text-7xl mb-8">Address:</h1>
                 <p>227 Nguyen Van Cu Street<br>District 5<br>Hochiminh City, Vietnam</p>
             </div>
             <div>
-                <h1 class="font-heading text-7xl mb-8">Phone:</h1>
+                <h1 class="font-heading text-5xl md:text-7xl mb-8">Phone:</h1>
                 <p>(028) 62884499<br>(028) 73089899</p>
             </div>
             <div>
-                <h1 class="font-heading text-7xl mb-8">Email:</h1>
+                <h1 class="font-heading text-5xl md:text-7xl mb-8">Email:</h1>
                 <p>info@mail.com</p>
             </div>
         </div>
@@ -192,7 +192,7 @@
 
     <!-- Contact Form -->
     <section class="max-w-7xl mx-auto p-8">
-        <h1 class="font-heading text-7xl mb-8">Miscellaneous information:</h1>
+        <h1 class="font-heading text-5xl md:text-7xl mb-8">Miscellaneous information:</h1>
         <p>For any comments, suggestions, or questions, please use our Contact Us form to get in touch. We value your
             input and are here to help with any concerns you may have.</p>
         <p class="my-4 italic">All fields with an * are required.</p>
@@ -223,7 +223,7 @@
                 <label for="message" class="block mb-2.5 text-sm font-medium text-heading">* Your Message</label>
                 <textarea id="message" rows="4"
                     class="bg-neutral-secondary-medium border border-default-medium text-heading text-sm rounded-base focus:ring-brand focus:border-brand block w-full p-3.5 shadow-xs placeholder:text-body"
-                    placeholder="Write your thoughts here..."></textarea>
+                    placeholder="Write your thoughts here..." required></textarea>
             </div>
             <button type="submit"
                 class="float-end text-white bg-cyan-600 box-border border border-transparent focus:ring-4 focus:ring-brand-medium shadow-xs font-medium leading-5 rounded-base text-sm px-4 py-2.5 focus:outline-none">Send
@@ -261,13 +261,13 @@
                     <a href="register.html"
                         class="block py-2 px-3 text-white rounded md:hover:bg-transparent md:border-0 md:hover:text-pink-300! md:p-0 isLogout">Register</a>
                     <a href="#" data-modal-target="crud-modal" data-modal-toggle="crud-modal"
-                        class="block py-2 px-3 text-white rounded md:hover:bg-transparent md:border-0 md:hover:text-pink-300! md:p-0 isLogin">Profile</a>
+                        class="block py-2 px-3 text-white rounded md:hover:bg-transparent md:border-0 md:hover:text-pink-300! md:p-0 isLogin hidden">Profile</a>
                 </li>
                 <li>
                     <a href="login.html"
                         class="block py-2 px-3 text-white rounded md:hover:bg-transparent md:border-0 md:hover:text-pink-300! md:p-0 isLogout">Login</a>
                     <a href="#"
-                        class="block py-2 px-3 text-white rounded md:hover:bg-transparent md:border-0 md:hover:text-pink-300! md:p-0 isLogin logout-btn">Logout</a>
+                        class="block py-2 px-3 text-white rounded md:hover:bg-transparent md:border-0 md:hover:text-pink-300! md:p-0 isLogin logout-btn hidden">Logout</a>
                 </li>
             </ul>
         </nav>
@@ -348,18 +348,18 @@
                 <form action="#" onsubmit="handleUpdateProfile(event)">
                     <div class="grid gap-4 grid-cols-2 py-4 md:py-6">
                         <div class="col-span-2">
-                            <label for="email" class="block mb-2.5 text-sm font-medium text-heading">Email</label>
-                            <input type="email" name="email" id="email"
+                            <label for="profile-email" class="block mb-2.5 text-sm font-medium text-heading">Email</label>
+                            <input type="email" name="email" id="profile-email"
                                 class="bg-neutral-secondary-medium border border-default-medium text-heading text-sm rounded-base focus:ring-brand focus:border-brand block w-full px-3 py-2.5 shadow-xs placeholder:text-body"
                                 disabled>
                         </div>
                         <div class="col-span-2">
-                            <label for="name" class="block mb-2.5 text-sm font-medium text-heading">Name</label>
-                            <input type="text" name="name" id="name"
+                            <label for="profile-name" class="block mb-2.5 text-sm font-medium text-heading">Name</label>
+                            <input type="text" name="name" id="profile-name"
                                 class="bg-neutral-secondary-medium border border-default-medium text-heading text-sm rounded-base focus:ring-brand focus:border-brand block w-full px-3 py-2.5 shadow-xs placeholder:text-body"
                                 placeholder="Type your name" required="">
                         </div>
-                        <input type="hidden" name="id" id="id">
+                        <input type="hidden" name="id" id="profile-id">
                     </div>
                     <div class="flex items-center space-x-4 border-t border-default pt-4 md:pt-6">
                         <button type="submit"
@@ -367,7 +367,7 @@
                         <button data-modal-hide="crud-modal" type="button" id="close-btn"
                             class="text-body bg-neutral-secondary-medium box-border border border-default-medium hover:bg-neutral-tertiary-medium hover:text-heading focus:ring-4 focus:ring-neutral-tertiary shadow-xs font-medium leading-5 rounded-base text-sm px-4 py-2.5 focus:outline-none">Cancel</button>
                     </div>
-                    <div id="message"></div>
+                    <div id="profile-message" class="mt-4 text-sm text-red-500"></div>
                 </form>
             </div>
         </div>
@@ -397,7 +397,7 @@
             if (!name || !email || !subject || !message) return;
 
             try {
-                sendMessage(name, email, subject, message);
+                await sendMessage(name, email, subject, message);
                 showToast("success", "Your message has been saved successfully!");
                 form.reset();
             } catch (error) {

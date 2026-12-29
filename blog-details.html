@@ -1,5 +1,5 @@
 <!doctype html>
-<html>
+<html lang="en">
 
 <head>
     <meta charset="UTF-8" />
@@ -143,14 +143,14 @@
                         <li>
                             <a href="register.html"
                                 class="block py-2 px-3 text-heading rounded hover:bg-neutral-tertiary md:hover:bg-transparent md:border-0 md:hover:text-cyan-600! md:p-0 isLogout">Register</a>
-                            <a href="#"
-                                class="block py-2 px-3 text-heading rounded hover:bg-neutral-tertiary md:hover:bg-transparent md:border-0 md:hover:text-cyan-600! md:p-0 isLogin">Profile</a>
+                            <a href="#" data-modal-target="crud-modal" data-modal-toggle="crud-modal"
+                                class="block py-2 px-3 text-heading rounded hover:bg-neutral-tertiary md:hover:bg-transparent md:border-0 md:hover:text-cyan-600! md:p-0 isLogin hidden">Profile</a>
                         </li>
                         <li>
                             <a href="login.html"
                                 class="block py-2 px-3 text-heading rounded hover:bg-neutral-tertiary md:hover:bg-transparent md:border-0 md:hover:text-cyan-600! md:p-0 isLogout">Login</a>
                             <a href="#"
-                                class="block py-2 px-3 text-heading rounded hover:bg-neutral-tertiary md:hover:bg-transparent md:border-0 md:hover:text-cyan-600! md:p-0 isLogin logout-btn">Logout</a>
+                                class="block py-2 px-3 text-heading rounded hover:bg-neutral-tertiary md:hover:bg-transparent md:border-0 md:hover:text-cyan-600! md:p-0 isLogin logout-btn hidden">Logout</a>
                         </li>
                     </ul>
                 </div>
@@ -170,7 +170,7 @@
                 </div>
             </div>
             <div class="order-1 md:order-2">
-                <h1 class="font-heading text-7xl mb-4">Categories</h1>
+                <h1 class="font-heading text-5xl md:text-7xl mb-4">Categories</h1>
                 <ul class="max-w-md space-y-2 text-body list-inside" id="categories">
                     <img src="images/system/preloader.gif" alt="">
                 </ul>
@@ -206,19 +206,125 @@
                 <li>
                     <a href="register.html"
                         class="block py-2 px-3 text-white rounded md:hover:bg-transparent md:border-0 md:hover:text-pink-300! md:p-0 isLogout">Register</a>
-                    <a href="#"
-                        class="block py-2 px-3 text-white rounded md:hover:bg-transparent md:border-0 md:hover:text-pink-300! md:p-0 isLogin">Profile</a>
+                    <a href="#" data-modal-target="crud-modal" data-modal-toggle="crud-modal"
+                        class="block py-2 px-3 text-white rounded md:hover:bg-transparent md:border-0 md:hover:text-pink-300! md:p-0 isLogin hidden">Profile</a>
                 </li>
                 <li>
                     <a href="login.html"
                         class="block py-2 px-3 text-white rounded md:hover:bg-transparent md:border-0 md:hover:text-pink-300! md:p-0 isLogout">Login</a>
                     <a href="#"
-                        class="block py-2 px-3 text-white rounded md:hover:bg-transparent md:border-0 md:hover:text-pink-300! md:p-0 isLogin logout-btn">Logout</a>
+                        class="block py-2 px-3 text-white rounded md:hover:bg-transparent md:border-0 md:hover:text-pink-300! md:p-0 isLogin logout-btn hidden">Logout</a>
                 </li>
             </ul>
         </nav>
         <div class="text-center">Copyright &copy; 2026 by 24880245 - Nguyễn Lê Hoài Phúc</div>
     </footer>
+
+    <!-- Toast -->
+    <div id="toast-container" class="fixed inset-0 z-50 flex items-center justify-center pointer-events-none p-4">
+        <div id="toast-success"
+            class="hidden flex items-center w-full max-w-sm p-4 text-body bg-neutral-primary-soft rounded-base shadow-xs border border-default pointer-events-auto"
+            role="alert">
+            <div
+                class="inline-flex items-center justify-center shrink-0 w-7 h-7 text-fg-success bg-success-soft rounded">
+                <svg class="w-5 h-5" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+                    fill="none" viewBox="0 0 24 24">
+                    <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M5 11.917 9.724 16.5 19 7.5" />
+                </svg>
+                <span class="sr-only">Check icon</span>
+            </div>
+            <div class="ms-3 text-sm font-normal toast-message">Success!</div>
+            <button type="button"
+                class="ms-auto flex items-center justify-center text-body hover:text-heading bg-transparent box-border border border-transparent hover:bg-neutral-secondary-medium focus:ring-4 focus:ring-neutral-tertiary font-medium leading-5 rounded text-sm h-8 w-8 focus:outline-none"
+                aria-label="Close">
+                <span class="sr-only">Close</span>
+                <svg class="w-5 h-5" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+                    fill="none" viewBox="0 0 24 24">
+                    <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M6 18 17.94 6M18 18 6.06 6" />
+                </svg>
+            </button>
+        </div>
+
+        <div id="toast-warning"
+            class="hidden flex items-center w-full max-w-sm p-4 text-body bg-neutral-primary-soft rounded-base shadow-xs border border-default pointer-events-auto"
+            role="alert">
+            <div
+                class="inline-flex items-center justify-center shrink-0 w-7 h-7 text-fg-warning bg-warning-soft rounded">
+                <svg class="w-5 h-5" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+                    fill="none" viewBox="0 0 24 24">
+                    <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M12 13V8m0 8h.01M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
+                </svg>
+                <span class="sr-only">Warning icon</span>
+            </div>
+            <div class="ms-3 text-sm font-normal toast-message"></div>
+            <button type="button"
+                class="ms-auto flex items-center justify-center text-body hover:text-heading bg-transparent box-border border border-transparent hover:bg-neutral-secondary-medium focus:ring-4 focus:ring-neutral-tertiary font-medium leading-5 rounded text-sm h-8 w-8 focus:outline-none"
+                aria-label="Close">
+                <span class="sr-only">Close</span>
+                <svg class="w-5 h-5" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+                    fill="none" viewBox="0 0 24 24">
+                    <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M6 18 17.94 6M18 18 6.06 6" />
+                </svg>
+            </button>
+        </div>
+    </div>
+
+    <!-- Main modal -->
+    <div id="crud-modal" tabindex="-1" aria-hidden="true"
+        class="hidden overflow-y-auto overflow-x-hidden fixed top-0 right-0 left-0 z-50 justify-center items-center w-full md:inset-0 h-[calc(100%-1rem)] max-h-full">
+        <div class="relative p-4 w-full max-w-md max-h-full">
+            <!-- Modal content -->
+            <div class="relative bg-neutral-primary-soft border border-default rounded-base shadow-sm p-4 md:p-6">
+                <!-- Modal header -->
+                <div class="flex items-center justify-between border-b border-default pb-4 md:pb-5">
+                    <h3 class="text-lg font-medium text-heading">
+                        Update your profile
+                    </h3>
+                    <button type="button"
+                        class="text-body bg-transparent hover:bg-neutral-tertiary hover:text-heading rounded-base text-sm w-9 h-9 ms-auto inline-flex justify-center items-center"
+                        data-modal-hide="crud-modal">
+                        <svg class="w-5 h-5" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24"
+                            height="24" fill="none" viewBox="0 0 24 24">
+                            <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M6 18 17.94 6M18 18 6.06 6" />
+                        </svg>
+                        <span class="sr-only">Close modal</span>
+                    </button>
+                </div>
+                <!-- Modal body -->
+                <form action="#" onsubmit="handleUpdateProfile(event)">
+                    <div class="grid gap-4 grid-cols-2 py-4 md:py-6">
+                        <div class="col-span-2">
+                            <label for="profile-email" class="block mb-2.5 text-sm font-medium text-heading">Email</label>
+                            <input type="email" name="email" id="profile-email"
+                                class="bg-neutral-secondary-medium border border-default-medium text-heading text-sm rounded-base focus:ring-brand focus:border-brand block w-full px-3 py-2.5 shadow-xs placeholder:text-body"
+                                disabled>
+                        </div>
+                        <div class="col-span-2">
+                            <label for="profile-name" class="block mb-2.5 text-sm font-medium text-heading">Name</label>
+                            <input type="text" name="name" id="profile-name"
+                                class="bg-neutral-secondary-medium border border-default-medium text-heading text-sm rounded-base focus:ring-brand focus:border-brand block w-full px-3 py-2.5 shadow-xs placeholder:text-body"
+                                placeholder="Type your name" required="">
+                        </div>
+                        <input type="hidden" name="id" id="profile-id">
+                    </div>
+                    <div class="flex items-center space-x-4 border-t border-default pt-4 md:pt-6">
+                        <button type="submit"
+                            class="inline-flex items-center text-white bg-brand hover:bg-brand-strong box-border border border-transparent focus:ring-4 focus:ring-brand-medium shadow-xs font-medium leading-5 rounded-base text-sm px-4 py-2.5 focus:outline-none">
+                            Update
+                        </button>
+                        <button data-modal-hide="crud-modal" type="button" id="close-btn"
+                            class="text-body bg-neutral-secondary-medium box-border border border-default-medium hover:bg-neutral-tertiary-medium hover:text-heading focus:ring-4 focus:ring-neutral-tertiary shadow-xs font-medium leading-5 rounded-base text-sm px-4 py-2.5 focus:outline-none">Cancel</button>
+                    </div>
+                    <div id="profile-message" class="mt-4 text-sm text-red-500"></div>
+                </form>
+            </div>
+        </div>
+    </div>
 
     <!-- Flowbite -->
     <script src="https://flowbite.com/docs/flowbite.min.js"></script>
@@ -232,7 +338,7 @@
         <div class="py-4">
             <h2 class="font-heading text-3xl"><a href="#">{{title}}</a></h2>
             <p class="py-4">by {{#if author}}{{author.name}}{{else}}Anonymous{{/if}} in <a href="blogs.html?category={{category_id}}">{{category.name}}</a> on {{formatDate created_at}}
-                <a href="blog-details.html#comments">Comments ({{comments.length}})</a>
+                <a href="blog-details.html?id={{id}}#comments">Comments ({{comments.length}})</a>
             </p>
             <a href="#"><img src="{{imagepath}}" alt="Blog Title"
                     class="block w-full me-8 rounded-xl"></a>
@@ -243,7 +349,7 @@
         </div>
 
         <!-- Comment Form -->
-        <form>
+        <form onsubmit="submitComment(event)">
             <h2 class="font-heading text-3xl pb-8">Leave a comment</h2>
             <div class="mb-6">
 
@@ -251,7 +357,7 @@
                     message</label>
                 <textarea id="message" rows="4"
                     class="bg-neutral-secondary-medium border border-default-medium text-heading text-sm rounded-base focus:ring-brand focus:border-brand block w-full p-3.5 shadow-xs placeholder:text-body"
-                    placeholder="Write your thoughts here..."></textarea>
+                    placeholder="Write your thoughts here..." required></textarea>
             </div>
             <div class="float-start flex items-start mb-6">
                 <div class="flex items-center h-5">
@@ -268,7 +374,7 @@
         </form>
 
         <!-- Comment List -->
-        <div class="clear-both">
+        <div class="clear-both" id="comments">
             <div class="bg-heading text-white py-2 px-4 rounded-xl">Comments ({{comments.length}})</div>
             {{#each comments}}
             <div class="py-4">
@@ -277,6 +383,8 @@
             </div>
             {{/each}}
         </div>
+        {{else}}
+        <p class="py-8">Blog not found.</p>
         {{/with}}
     </script>
 
@@ -296,21 +404,62 @@
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script src="js/24880245.js"></script>
     <script src="js/api/database.js"></script>
+    <script src="js/toast.js"></script>
 
     <script>
-        (async function () {
-            const params = new URLSearchParams(window.location.search);
-            const id = params.get("id");
+        const blogId = new URLSearchParams(window.location.search).get("id");
 
+        (async function () {
             const [categories, blog] = await Promise.all([
                 fetchCategoriesByType("blogs"),
-                fetchBlogById(id),
+                fetchBlogById(blogId),
             ]);
 
             renderView("categories-template", "categories", categories);
-
             renderView("blog-template", "blog", blog);
+
+            if (blog) {
+                document.querySelector(`#category${blog.category_id} a`)?.classList.add("active");
+            }
+
+            // Nội dung được render sau khi tải trang nên phải tự cuộn tới #comments
+            if (window.location.hash === "#comments") {
+                document.querySelector("#comments")?.scrollIntoView();
+            }
         })();
+
+        async function submitComment(e) {
+            e.preventDefault();
+
+            const form = e.target;
+            const message = form.querySelector("#message").value.trim();
+            if (!message) {
+                showToast("warning", "Comment can not be empty!");
+                return;
+            }
+
+            const submitBtn = form.querySelector("button[type=submit]");
+            submitBtn.disabled = true;
+            try {
+                const session = await getCurrentSession();
+                if (!session) {
+                    showToast("warning", "You must login to add a comment!");
+                    return;
+                }
+
+                await addComment(blogId, session.user.id, message);
+
+                // Tải lại blog để hiển thị bình luận mới
+                const blog = await fetchBlogById(blogId);
+                if (blog) renderView("blog-template", "blog", blog);
+                showToast("success", "Your comment has been added successfully!");
+            } catch (error) {
+                console.error("Add Comment Error", error);
+                showToast("warning", error.message);
+            } finally {
+                submitBtn.disabled = false;
+            }
+        }
     </script>
 </body>
 

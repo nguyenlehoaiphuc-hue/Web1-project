@@ -1,5 +1,5 @@
 <!doctype html>
-<html>
+<html lang="en">
 
 <head>
     <meta charset="UTF-8" />
@@ -194,7 +194,6 @@
         function validatePasswords() {
             if (password.value != confirmPassword.value) {
                 confirmPassword.setCustomValidity('Password must match!');
-                confirmPassword.reportValidity();
             } else {
                 confirmPassword.setCustomValidity('');
             }
@@ -221,7 +220,13 @@
             const createBtn = document.querySelector('button[type=submit]');
             try {
                 createBtn.innerText = "Creating an account...";
-                await supabaseSignup(email, pwd, name);
+                const { session } = await supabaseSignup(email, pwd, name);
+                if (!session) {
+                    // Supabase đang bật "Confirm email" nên chưa có phiên đăng nhập
+                    createBtn.innerText = "Create an account";
+                    showToast("success", "Please check your email to confirm your account, then login.");
+                    return;
+                }
                 window.location.replace('blogs.html');
             } catch (error) {
                 console.error("Register Error", error);
@@ -229,8 +234,9 @@
                 showToast("error", `Register Error: ${error.message}`);
             }
         }
-        password.onchange = validatePasswords;
-        confirmPassword.onkeyup = validatePasswords;
+        // oninput bắt được cả gõ phím, dán và tự động điền
+        password.oninput = validatePasswords;
+        confirmPassword.oninput = validatePasswords;
 
     </script>
 </body>
